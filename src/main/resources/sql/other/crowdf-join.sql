@@ -1,0 +1,24 @@
+--SELECT p.name, CONCAT_WS(' ', a.first_name, a.last_name, a.patronymic) AS full_name
+--FROM CROWDFUNDING.PROJECTS AS p
+--INNER JOIN CROWDFUNDING.AUTHORS AS a ON p.AUTHOR_ID = a.ID; 
+
+SELECT p.name, sup.amount, sp.nickname
+FROM CROWDFUNDING.SUPPORTING AS sup
+INNER JOIN CROWDFUNDING.PROJECTS AS p ON sup.PROJECT_ID = p.id
+INNER JOIN CROWDFUNDING.SPONSORS AS sp ON sup.SPONSOR_ID = sp.ID
+ORDER BY sup.amount ASC;
+
+SELECT CONCAT_WS(' ', a.first_name, a.last_name, a.patronymic) AS full_name FROM CROWDFUNDING.AUTHORS AS a
+LEFT JOIN CROWDFUNDING.PROJECTS AS p ON p.AUTHOR_ID = a.ID
+WHERE p.author_id IS NULL;
+
+SELECT name 
+FROM CROWDFUNDING.PROJECTS
+WHERE id IN (
+	SELECT id FROM CROWDFUNDING.PROJECTS
+	WHERE author_id = (
+		SELECT id FROM CROWDFUNDING.authors 
+		WHERE first_name = 'Иван')
+);
+
+
